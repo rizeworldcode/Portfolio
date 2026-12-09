@@ -2,14 +2,12 @@ import { useState, useEffect } from 'react';
 import './PortfolioHubNav.css';
 
 const LIVE_LINKS = {
-  main: 'https://rizeworld.in/',
   video: 'https://video.rizeworldportfolio.store/',
   graphic: 'https://rizeworldportfolio.store/',
   seo: 'https://seo.rizeworldportfolio.store/',
 };
 
 const LOCAL_LINKS = {
-  main: 'https://rizeworld.in/',
   video: 'http://localhost:5175/',
   graphic: 'http://localhost:5174/',
   seo: 'http://localhost:5173/',
@@ -48,25 +46,8 @@ export default function PortfolioHubNav({ current = 'graphic' }) {
   return (
     <nav
       className={`portfolio-hub-dock ${isScrolled ? 'portfolio-hub-dock--scrolled' : ''}`}
-      aria-label="Portfolio Switcher and Main Site Navigation"
+      aria-label="Portfolio Switcher Navigation"
     >
-      {/* ⬅ Back to Main Website */}
-      <a
-        href={LINKS.main}
-        className="portfolio-hub-link portfolio-hub-link--back"
-        title="Return to Main Rizeworld Website"
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-        <span className="portfolio-hub-text-full">Main Website</span>
-        <span className="portfolio-hub-text-short">Main</span>
-      </a>
-
-      {/* Vertical Glass Divider */}
-      <span className="portfolio-hub-divider" aria-hidden="true" />
-
       {/* 🎬 Video Portfolio Tab */}
       <a
         href={LINKS.video}
