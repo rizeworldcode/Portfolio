@@ -516,7 +516,7 @@ export default defineConfig({
     open: true,
     proxy: {
       '/api': {
-        target: 'https://portfolio-j73f.onrender.com',
+        target: 'https://portfolio-v4ud.onrender.com',
         changeOrigin: true,
         secure: true,
         configure: (proxy, _options) => {
@@ -530,7 +530,7 @@ export default defineConfig({
         },
       },
       '/uploads': {
-        target: 'https://portfolio-j73f.onrender.com',
+        target: 'https://portfolio-v4ud.onrender.com',
         changeOrigin: true,
         secure: true,
         configure: (proxy, _options) => {

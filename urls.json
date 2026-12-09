@@ -2,25 +2,25 @@
   "name": "RizeWorld Digital Marketing Pvt Ltd",
   "backend": {
     "provider": "Render",
-    "baseUrl": "https://portfolio-j73f.onrender.com",
-    "apiBaseUrl": "https://portfolio-j73f.onrender.com/api",
-    "uploadsUrl": "https://portfolio-j73f.onrender.com/uploads",
-    "healthUrl": "https://portfolio-j73f.onrender.com/api/health"
+    "baseUrl": "https://portfolio-v4ud.onrender.com",
+    "apiBaseUrl": "https://portfolio-v4ud.onrender.com/api",
+    "uploadsUrl": "https://portfolio-v4ud.onrender.com/uploads",
+    "healthUrl": "https://portfolio-v4ud.onrender.com/api/health"
   },
   "endpoints": {
     "auth": {
-      "login": "https://portfolio-j73f.onrender.com/api/auth/login",
-      "register": "https://portfolio-j73f.onrender.com/api/auth/register",
-      "forgotPassword": "https://portfolio-j73f.onrender.com/api/auth/forgot-password",
-      "verifyOtp": "https://portfolio-j73f.onrender.com/api/auth/verify-otp",
-      "resetPassword": "https://portfolio-j73f.onrender.com/api/auth/reset-password",
-      "me": "https://portfolio-j73f.onrender.com/api/auth/me"
+      "login": "https://portfolio-v4ud.onrender.com/api/auth/login",
+      "register": "https://portfolio-v4ud.onrender.com/api/auth/register",
+      "forgotPassword": "https://portfolio-v4ud.onrender.com/api/auth/forgot-password",
+      "verifyOtp": "https://portfolio-v4ud.onrender.com/api/auth/verify-otp",
+      "resetPassword": "https://portfolio-v4ud.onrender.com/api/auth/reset-password",
+      "me": "https://portfolio-v4ud.onrender.com/api/auth/me"
     },
-    "graphics": "https://portfolio-j73f.onrender.com/api/graphics",
-    "videos": "https://portfolio-j73f.onrender.com/api/videos",
-    "seo": "https://portfolio-j73f.onrender.com/api/seo",
-    "upload": "https://portfolio-j73f.onrender.com/api/upload",
-    "stats": "https://portfolio-j73f.onrender.com/api/stats"
+    "graphics": "https://portfolio-v4ud.onrender.com/api/graphics",
+    "videos": "https://portfolio-v4ud.onrender.com/api/videos",
+    "seo": "https://portfolio-v4ud.onrender.com/api/seo",
+    "upload": "https://portfolio-v4ud.onrender.com/api/upload",
+    "stats": "https://portfolio-v4ud.onrender.com/api/stats"
   },
   "frontends": {
     "admin": "http://localhost:5176",

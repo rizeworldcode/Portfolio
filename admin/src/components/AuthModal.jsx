@@ -98,7 +98,7 @@ export default function AuthModal({ onLoginSuccess }) {
         setError(data.message || 'Invalid email or password. Please verify your database credentials.');
       }
     } catch (err) {
-      setError('Cannot reach authentication server (Render: portfolio-j73f.onrender.com). Please check your internet connection.');
+      setError('Cannot reach authentication server (Render: portfolio-v4ud.onrender.com). Please check your internet connection.');
     } finally {
       setLoading(false);
     }
@@ -190,7 +190,7 @@ export default function AuthModal({ onLoginSuccess }) {
         setError(data.message || 'Could not send OTP to this email. Please check your email address.');
       }
     } catch (err) {
-      setError('Server connection error. Please make sure the backend server (Render: portfolio-j73f.onrender.com) is reachable.');
+      setError('Server connection error. Please make sure the backend server (Render: portfolio-v4ud.onrender.com) is reachable.');
     } finally {
       setLoading(false);
     }

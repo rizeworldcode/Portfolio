@@ -3,12 +3,12 @@
  * 🌐 RIZEWORLD CENTRAL URL CONFIGURATION
  * ============================================================
  * Is file me poore project ke saare URLs ek jagah defined hain.
- * Backend Render URL: https://portfolio-j73f.onrender.com
+ * Backend Render URL: https://portfolio-v4ud.onrender.com
  * ============================================================
  */
 
 // 1. LIVE BACKEND PRODUCTION URL (RENDER)
-export const BACKEND_URL = 'https://portfolio-j73f.onrender.com';
+export const BACKEND_URL = 'https://portfolio-v4ud.onrender.com';
 
 // 2. BACKEND API BASE URL
 export const API_BASE_URL = `${BACKEND_URL}/api`;

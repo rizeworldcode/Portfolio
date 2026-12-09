@@ -137,7 +137,7 @@ export default function CategoryReels() {
 
   // Load all live video reels directly from backend API with strict deduplication
   useEffect(() => {
-    const apiBase = import.meta.env.VITE_API_BASE_URL || "https://portfolio-j73f.onrender.com/api";
+    const apiBase = import.meta.env.VITE_API_BASE_URL || "https://portfolio-v4ud.onrender.com/api";
     fetch(`${apiBase}/videos`)
       .then((res) => (res.ok ? res.json() : null))
       .then((liveList) => {

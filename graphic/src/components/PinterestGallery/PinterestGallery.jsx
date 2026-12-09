@@ -36,7 +36,7 @@ export default function PinterestGallery() {
 
   // Load live graphic designs directly from backend API
   useEffect(() => {
-    const apiBase = import.meta.env.VITE_API_BASE_URL || "https://portfolio-j73f.onrender.com/api";
+    const apiBase = import.meta.env.VITE_API_BASE_URL || "https://portfolio-v4ud.onrender.com/api";
     fetch(`${apiBase}/graphics`)
       .then((res) => (res.ok ? res.json() : null))
       .then((liveGraphics) => {
