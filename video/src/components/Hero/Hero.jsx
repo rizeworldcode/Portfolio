@@ -93,11 +93,11 @@ export default function Hero() {
           custom={3}
         >
           <div className="ignitex-hero__desc-box">
-            <p className="ignitex-hero__desc">
+            <p className="ignitex-hero__desc" style={{ color: "#ffffff" }}>
               Rizeworld video graphic design portfolio
             </p>
           </div>
-          <p className="ignitex-hero__copyright">© 2026 Rizeworld </p>
+          <p className="ignitex-hero__copyright" style={{ color: "#ffffff" }}>© 2026 Rizeworld </p>
         </motion.div>
       </div>
     </header>
