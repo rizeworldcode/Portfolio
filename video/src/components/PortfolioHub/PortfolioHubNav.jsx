@@ -1,15 +1,33 @@
 import { useState, useEffect } from 'react';
 import './PortfolioHubNav.css';
 
-const LINKS = {
+const LIVE_LINKS = {
   main: 'https://rizeworld.in/',
-  video: 'https://videoportfolio.rizeworld.in/',
-  graphic: 'https://graphicportfolio.rizeworld.in/',
-  seo: 'https://seoportfolio.rizeworld.in/',
+  video: 'https://video.rizeworldportfolio.store/',
+  graphic: 'https://rizeworldportfolio.store/',
+  seo: 'https://seo.rizeworldportfolio.store/',
+};
+
+const LOCAL_LINKS = {
+  main: 'https://rizeworld.in/',
+  video: 'http://localhost:5175/',
+  graphic: 'http://localhost:5174/',
+  seo: 'http://localhost:5173/',
+};
+
+const getLinks = () => {
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return LOCAL_LINKS;
+    }
+  }
+  return LIVE_LINKS;
 };
 
 export default function PortfolioHubNav({ current = 'video' }) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const LINKS = getLinks();
 
   useEffect(() => {
     const handleScroll = () => {

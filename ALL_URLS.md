@@ -40,13 +40,13 @@ Yahan aapke poore project ke saare **Backend, APIs, Portfolios aur Database URLs
 
 ---
 
-## 💻 4. Local Frontend Portfolio Ports
-| Portfolio | Local Dev Port & URL | Description |
-| :--- | :--- | :--- |
-| **Admin Operations Studio** | `http://localhost:5176` | Central Studio Dashboard |
-| **Graphic Studio Portfolio**| `http://localhost:5174` | Graphic Artworks & Visuals |
-| **Video Reels Portfolio** | `http://localhost:5175` | 4K Commercials & Reels |
-| **SEO Domination Portfolio**| `http://localhost:5173` | Google #1 SERP Domination |
+## 💻 4. Live & Local Frontend Portfolio URLs
+| Portfolio | Live Domain URL | Local Dev URL | Description |
+| :--- | :--- | :--- | :--- |
+| **Graphic Studio Portfolio**| `https://rizeworldportfolio.store` | `http://localhost:5174` | Graphic Artworks & Visuals |
+| **Video Reels Portfolio** | `https://video.rizeworldportfolio.store` | `http://localhost:5175` | 4K Commercials & Reels |
+| **SEO Domination Portfolio**| `https://seo.rizeworldportfolio.store` | `http://localhost:5173` | Google #1 SERP Domination |
+| **Admin Operations Studio** | — | `http://localhost:5176` | Central Studio Dashboard |
 
 ---
 

@@ -22,6 +22,11 @@ const PORT = process.env.PORT || 3001;
 
 // CORS setup (Frontend Client Origins Allowed to Connect)
 const allowedOrigins = [
+  'https://rizeworldportfolio.store',
+  'https://www.rizeworldportfolio.store',
+  'https://seo.rizeworldportfolio.store',
+  'https://video.rizeworldportfolio.store',
+  'https://rizeworld.in',
   'http://localhost:5173', // SEO Portfolio
   'http://localhost:5174', // Graphic Portfolio
   'http://localhost:5175', // Video Portfolio

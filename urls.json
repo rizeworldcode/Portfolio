@@ -28,6 +28,12 @@
     "video": "http://localhost:5175",
     "seo": "http://localhost:5173"
   },
+  "livePortfolios": {
+    "graphic": "https://rizeworldportfolio.store",
+    "video": "https://video.rizeworldportfolio.store",
+    "seo": "https://seo.rizeworldportfolio.store",
+    "mainWebsite": "https://rizeworld.in"
+  },
   "database": {
     "provider": "MongoDB Atlas Cloud",
     "cluster": "portfolio.fwiulw5.mongodb.net",
