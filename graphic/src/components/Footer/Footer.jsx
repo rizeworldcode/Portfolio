@@ -2,22 +2,6 @@ import { motion } from "framer-motion";
 import "./Footer.css";
 
 export default function Footer() {
-  const scrollToHero = () => {
-    const heroElem = document.getElementById("hero");
-    if (heroElem) {
-      heroElem.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
-  const scrollToCategories = () => {
-    const catElem = document.getElementById("categories");
-    if (catElem) {
-      catElem.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <footer className="vitrio-footer-section" aria-label="Footer">
       {/* Floating Liquid Silver-Glass Card */}
@@ -97,31 +81,6 @@ export default function Footer() {
                 <span><strong>Phone:</strong> +91 90246 15510</span>
               </a>
             </div>
-          </div>
-
-          {/* Middle Side: Centered Navigation */}
-          <div className="vitrio-card__nav-col">
-            <span className="vitrio-card__col-title">NAVIGATION</span>
-            <ul className="vitrio-card__text-list">
-              <li>
-                <button
-                  type="button"
-                  onClick={scrollToHero}
-                  className="vitrio-card__text-link"
-                >
-                  Hero
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={scrollToCategories}
-                  className="vitrio-card__text-link"
-                >
-                  Categories
-                </button>
-              </li>
-            </ul>
           </div>
 
           {/* Right Side: Google Map Box */}

@@ -1,12 +1,72 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./CategoryDetail.css";
 
+const isReloadNavigation = () => {
+  if (typeof performance === "undefined") return false;
+  return performance.getEntriesByType?.("navigation")?.[0]?.type === "reload";
+};
+
 export default function CategoryDetail({ category, onClose }) {
-  const [activeImageIndex, setActiveImageIndex] = useState(null);
+  const scrollKey = `rw_graphic_detail_scroll_${category?.id || "default"}`;
+  const lightboxKey = `rw_graphic_detail_lightbox_${category?.id || "default"}`;
+  const detailContainerRef = useRef(null);
+  const [isInitialReload] = useState(isReloadNavigation);
+
+  const [activeImageIndex, setActiveImageIndex] = useState(() => {
+    if (isReloadNavigation()) {
+      const savedIdx = sessionStorage.getItem(lightboxKey);
+      if (savedIdx !== null) {
+        const parsed = parseInt(savedIdx, 10);
+        if (!Number.isNaN(parsed)) return parsed;
+      }
+    }
+    return null;
+  });
   const [columnCount, setColumnCount] = useState(3);
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
+
+  // Save & restore scroll position inside category detail view across browser reload
+  useEffect(() => {
+    const el = detailContainerRef.current;
+    if (!el) return;
+
+    if (isInitialReload) {
+      const savedScroll = Number(sessionStorage.getItem(scrollKey) || 0);
+      if (savedScroll > 0) {
+        requestAnimationFrame(() => {
+          el.scrollTop = savedScroll;
+        });
+        setTimeout(() => {
+          el.scrollTop = savedScroll;
+        }, 100);
+      }
+    }
+
+    let timer = null;
+    const handleScroll = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        sessionStorage.setItem(scrollKey, String(el.scrollTop));
+      }, 50);
+    };
+
+    el.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      el.removeEventListener("scroll", handleScroll);
+    };
+  }, [isInitialReload, scrollKey]);
+
+  // Persist active lightbox index across reload
+  useEffect(() => {
+    if (activeImageIndex !== null) {
+      sessionStorage.setItem(lightboxKey, String(activeImageIndex));
+    } else {
+      sessionStorage.removeItem(lightboxKey);
+    }
+  }, [activeImageIndex, lightboxKey]);
 
   // Responsive column count based on viewport
   useEffect(() => {
@@ -82,8 +142,9 @@ export default function CategoryDetail({ category, onClose }) {
 
   return (
     <motion.div
+      ref={detailContainerRef}
       className="category-detail-view"
-      initial={{ opacity: 0, y: 30 }}
+      initial={isInitialReload ? false : { opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 30 }}
       transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}

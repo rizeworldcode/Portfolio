@@ -24,15 +24,162 @@ function useColumnCount() {
   return cols;
 }
 
+const isPageReload = () => {
+  if (typeof window === "undefined" || typeof performance === "undefined") return false;
+  const navEntry = performance.getEntriesByType?.("navigation")?.[0];
+  return navEntry?.type === "reload";
+};
+
+const getInitialViewMode = () => {
+  if (typeof window === "undefined") return "categories";
+  const params = new URLSearchParams(window.location.search);
+  const urlView = params.get("view");
+  if (urlView === "masonry" || urlView === "categories") return urlView;
+  if (isPageReload()) {
+    const saved = sessionStorage.getItem("rw_graphic_view_mode");
+    if (saved === "masonry" || saved === "categories") return saved;
+  }
+  return "categories";
+};
+
+const getInitialCategory = () => {
+  if (typeof window === "undefined") return null;
+  const params = new URLSearchParams(window.location.search);
+  const catId = params.get("category");
+  if (catId) {
+    return PORTFOLIO_CATEGORIES.find((c) => c.id === catId) || null;
+  }
+  if (isPageReload()) {
+    const savedCatId = sessionStorage.getItem("rw_graphic_active_category");
+    if (savedCatId) {
+      return PORTFOLIO_CATEGORIES.find((c) => c.id === savedCatId) || null;
+    }
+  }
+  return null;
+};
+
 export default function PinterestGallery() {
   const columnCount = useColumnCount();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
-  const [viewMode, setViewMode] = useState("categories"); // "categories" (default) or "masonry"
-  const [selectedCategoryForModal, setSelectedCategoryForModal] = useState(null);
+  const [viewMode, setViewMode] = useState(getInitialViewMode); // "categories" (default) or "masonry"
+  const [selectedCategoryForModal, setSelectedCategoryForModal] = useState(getInitialCategory);
   const [visibleCount, setVisibleCount] = useState(24);
   const [categoriesData, setCategoriesData] = useState(PORTFOLIO_CATEGORIES);
   const searchInputRef = useRef(null);
+  const hasRestoredScrollRef = useRef(false);
+
+  // Sync URL query params and sessionStorage so browser reload keeps the exact page
+  const openCategory = useCallback((cat) => {
+    if (!cat) return;
+    sessionStorage.setItem("rw_graphic_scroll_y", String(window.scrollY));
+    sessionStorage.removeItem(`rw_graphic_detail_scroll_${cat.id}`);
+    sessionStorage.removeItem(`rw_graphic_detail_lightbox_${cat.id}`);
+    sessionStorage.setItem("rw_graphic_active_category", cat.id);
+    setSelectedCategoryForModal(cat);
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("category", cat.id);
+    window.history.pushState({ category: cat.id }, "", url.pathname + url.search);
+  }, []);
+
+  const closeCategory = useCallback(() => {
+    if (selectedCategoryForModal?.id) {
+      sessionStorage.removeItem(`rw_graphic_detail_scroll_${selectedCategoryForModal.id}`);
+      sessionStorage.removeItem(`rw_graphic_detail_lightbox_${selectedCategoryForModal.id}`);
+    }
+    sessionStorage.removeItem("rw_graphic_active_category");
+    setSelectedCategoryForModal(null);
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete("category");
+    window.history.pushState({}, "", url.pathname + url.search);
+  }, [selectedCategoryForModal?.id]);
+
+  // Sync browser Back/Forward navigation with modal & view mode
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const catId = params.get("category");
+      const urlView = params.get("view");
+
+      if (catId) {
+        const matched = categoriesData.find((c) => c.id === catId) || null;
+        setSelectedCategoryForModal(matched);
+        if (matched) sessionStorage.setItem("rw_graphic_active_category", matched.id);
+      } else {
+        setSelectedCategoryForModal(null);
+        sessionStorage.removeItem("rw_graphic_active_category");
+      }
+
+      if (urlView === "masonry" || urlView === "categories") {
+        setViewMode(urlView);
+      } else {
+        setViewMode("categories");
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [categoriesData]);
+
+  // Persist viewMode in URL & sessionStorage
+  useEffect(() => {
+    sessionStorage.setItem("rw_graphic_view_mode", viewMode);
+    const url = new URL(window.location.href);
+    if (viewMode === "masonry") {
+      url.searchParams.set("view", "masonry");
+    } else {
+      url.searchParams.delete("view");
+    }
+    window.history.replaceState(window.history.state, "", url.pathname + url.search);
+  }, [viewMode]);
+
+  // Save and restore window scroll position across browser reload
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    if (!hasRestoredScrollRef.current) {
+      hasRestoredScrollRef.current = true;
+      if (isPageReload() && !selectedCategoryForModal) {
+        const savedY = Number(sessionStorage.getItem("rw_graphic_scroll_y") || 0);
+        if (savedY > 0) {
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: savedY, behavior: "instant" });
+          });
+          // Second pass after layout settles (e.g. dynamic data / lazy grid)
+          setTimeout(() => {
+            window.scrollTo({ top: savedY, behavior: "instant" });
+          }, 120);
+        }
+      }
+    }
+
+    let scrollTimer = null;
+    const saveScroll = () => {
+      if (selectedCategoryForModal) return;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        sessionStorage.setItem("rw_graphic_scroll_y", String(window.scrollY));
+      }, 60);
+    };
+
+    const handleBeforeUnload = () => {
+      if (!selectedCategoryForModal) {
+        sessionStorage.setItem("rw_graphic_scroll_y", String(window.scrollY));
+      }
+    };
+
+    window.addEventListener("scroll", saveScroll, { passive: true });
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => {
+      clearTimeout(scrollTimer);
+      window.removeEventListener("scroll", saveScroll);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [selectedCategoryForModal]);
 
   // Load live graphic designs directly from backend API
   useEffect(() => {
@@ -425,13 +572,13 @@ export default function PinterestGallery() {
                 <div
                   key={cat.id}
                   className="pinterest-category-card"
-                  onClick={() => setSelectedCategoryForModal(cat)}
+                  onClick={() => openCategory(cat)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setSelectedCategoryForModal(cat);
+                      openCategory(cat);
                     }
                   }}
                 >
@@ -538,7 +685,7 @@ export default function PinterestGallery() {
         {selectedCategoryForModal && (
           <CategoryDetail
             category={categoriesData.find((c) => c.id === selectedCategoryForModal.id) || selectedCategoryForModal}
-            onClose={() => setSelectedCategoryForModal(null)}
+            onClose={closeCategory}
           />
         )}
       </AnimatePresence>
