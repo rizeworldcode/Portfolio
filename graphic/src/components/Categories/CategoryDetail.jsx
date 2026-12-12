@@ -232,6 +232,12 @@ export default function CategoryDetail({ category, onClose }) {
                       alt=""
                       loading="lazy"
                       className="gallery-card__img"
+                      onError={(e) => {
+                        if (!e.currentTarget.dataset.fallback && img.src) {
+                          e.currentTarget.dataset.fallback = "1";
+                          e.currentTarget.src = encodeURI(img.src);
+                        }
+                      }}
                     />
                     <div className="gallery-card__overlay">
                       <span className="gallery-card__zoom-pill">
@@ -352,6 +358,12 @@ export default function CategoryDetail({ category, onClose }) {
                 src={encodeURI(activeImage.full || activeImage.src)}
                 alt=""
                 className="lightbox-image"
+                onError={(e) => {
+                  if (!e.currentTarget.dataset.fallback && activeImage.src) {
+                    e.currentTarget.dataset.fallback = "1";
+                    e.currentTarget.src = encodeURI(activeImage.src);
+                  }
+                }}
               />
 
               <div className="lightbox-caption">

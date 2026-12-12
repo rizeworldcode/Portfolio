@@ -196,17 +196,28 @@ export default function PinterestGallery() {
             if (!liveByCategory[normCat]) liveByCategory[normCat] = [];
 
             const rawSrc = g.image || "";
-            const thumbPath =
-              rawSrc.includes("/Graphic portfolio/") && !rawSrc.includes("/thumbs/")
-                ? rawSrc.replace("/Graphic portfolio/", "/Graphic portfolio/thumbs/").replace(/\.(jpg|jpeg|png)$/i, ".webp")
-                : rawSrc;
+            const isPortfolioPath =
+              rawSrc.includes("/Graphic portfolio/") &&
+              !rawSrc.includes("/thumbs/") &&
+              !rawSrc.includes("/optimized/");
+            const backendOrigin = apiBase.replace(/\/api\/?$/, "");
+            const normalizedRaw = rawSrc.startsWith("/uploads/") ? `${backendOrigin}${rawSrc}` : rawSrc;
+
+            let thumbPath = normalizedRaw;
+            let fullPath = normalizedRaw;
+            if (isPortfolioPath) {
+              const fileName = rawSrc.split("/").pop();
+              const webpName = fileName.replace(/\.(jpg|jpeg|png)$/i, ".webp");
+              thumbPath = `/Graphic portfolio/thumbs/${webpName}`;
+              fullPath = `/Graphic portfolio/optimized/${webpName}`;
+            }
 
             liveByCategory[normCat].push({
               name: g.title || "Creative Artwork",
-              src: rawSrc,
+              src: normalizedRaw,
               aspectRatio: g.format?.includes("16:9") ? 1.77 : g.format?.includes("1:1") ? 1 : 1.33,
               thumb: thumbPath,
-              full: rawSrc,
+              full: fullPath,
               id: g.id || g._id,
             });
           });
@@ -504,6 +515,12 @@ export default function PinterestGallery() {
                             loading="lazy"
                             decoding="async"
                             className="pinterest-card__img"
+                            onError={(e) => {
+                              if (!e.currentTarget.dataset.fallback && item.src) {
+                                e.currentTarget.dataset.fallback = "1";
+                                e.currentTarget.src = encodeURI(item.src);
+                              }
+                            }}
                           />
                         </div>
 
@@ -673,6 +690,12 @@ export default function PinterestGallery() {
                   src={encodeURI(activeLightboxItem.full || activeLightboxItem.src)}
                   alt={activeLightboxItem.name}
                   className="pinterest-lightbox__img"
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.fallback && activeLightboxItem.src) {
+                      e.currentTarget.dataset.fallback = "1";
+                      e.currentTarget.src = encodeURI(activeLightboxItem.src);
+                    }
+                  }}
                 />
               </div>
             </div>
